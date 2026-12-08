@@ -1,0 +1,19 @@
+# Disable compressed offload to prevent DSP audio cutout
+audio.offload.disable=1
+# Prevent MMAP from causing underruns
+aaudio.mmap_policy=1
+aaudio.mmap_exclusive_policy=1
+# Keep audio HAL awake during playback
+ro.audio.offload_wakelock=true
+# Disable fast mixer to avoid sample rate issues
+af.fast_track_multiplier=1
+# Increase standby timeout (in ms) - 10 seconds
+audio.hw.standby.timeout=10000
+# Force use of deep buffer for stability
+audio.deep_buffer.media=1
+# Prevent audio HAL from entering standby
+persist.audio.hal.standby.disable=1
+# Disable power saving for audio
+audio.power.save=0
+# Increase audio thread priority
+af.thread.priority=1

@@ -1,0 +1,6 @@
+id=cubot_audio_fix
+name=Cubot Note 60 Audio Fix
+version=v1.5
+versionCode=6
+author=1ndevelopment
+description=Prevents audio from cutting out on GSI roms for the Cubot Note 60.
