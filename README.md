@@ -1,4 +1,4 @@
-# Cubot Note 60 Audio Fix — Magisk Module
+# Cubot Note 60 Audio Fix - Magisk Module
 
 ## Problem
 Audio for most apps cuts out 1–2 seconds after playback starts on the Cubot Note 60 (Unisoc UMS9230, Android 16).
@@ -7,7 +7,7 @@ Audio for most apps cuts out 1–2 seconds after playback starts on the Cubot No
 
 Multiple issues compound to cause audio cutout on the Unisoc UMS9230 platform:
 
-1. **Compressed offload DSP failure**: The `compressed_offload` output path routes audio through the DSP for hardware decoding. The DSP can't sustain decoding — the initial PCM buffer plays, then the DSP stalls and audio stops.
+1. **Compressed offload DSP failure**: The `compressed_offload` output path routes audio through the DSP for hardware decoding. The DSP can't sustain decoding - the initial PCM buffer plays, then the DSP stalls and audio stops.
 
 2. **Sample rate mismatch**: The audio policy declares only 48kHz support, but apps play 44.1kHz content. AudioFlinger denies the `AUDIO_OUTPUT_FLAG_FAST` flag due to the mismatch (`hasFastMixer=0`), causing fallback to unstable paths.
 
@@ -55,6 +55,6 @@ If audio still cuts out after installing v1.2:
 
 ## Version History
 
-- **v1.0**: Initial release — removed compressed offload, fixed BT policy
+- **v1.0**: Initial release - removed compressed offload, fixed BT policy
 - **v1.1**: Increased PCM buffer sizes (20ms→80ms for fast playback)
 - **v1.2**: Disabled fast output path, added 44.1kHz support, increased standby timeout
