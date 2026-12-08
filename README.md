@@ -1,4 +1,4 @@
-# Cubot Note 60 Audio Fix — Magisk Module
+# Cubot Note 60 Audio Fix - Magisk Module
 
 ## Problem
 Audio for most apps cuts out 1–2 seconds after playback starts on the Cubot Note 60 (Unisoc UMS9230, Android 16).
@@ -34,7 +34,7 @@ The HAL calls `Awinic reset` and `aw883xx_shutdown` on the speaker PAs when the 
 
 | File | Change |
 |------|--------|
-| `system/vendor/etc/primary_audio_policy_configuration.xml` | Removes `compressed_offload`, `fast output`, and `deep_buffer` mixPorts. Adds 44.1kHz support to primary and mmap outputs. All routes use only `primary output` — eliminates the multi-stream PA shutdown bug. |
+| `system/vendor/etc/primary_audio_policy_configuration.xml` | Removes `compressed_offload`, `fast output`, and `deep_buffer` mixPorts. Adds 44.1kHz support to primary and mmap outputs. All routes use only `primary output` - eliminates the multi-stream PA shutdown bug. |
 | `system/vendor/etc/audio_platform_config.xml` | Increases primary PCM buffer: 20ms → 160ms (period_size=1920, period_count=8). Adds 44.1kHz PCM config. |
 | `system/odm/etc/audio_policy_configuration.xml` | Switches BT include to `bluetooth_audio_policy_configuration_disable_offload.xml` |
 | `system.prop` | Disables offload, MMAP exclusive, sets deep_buffer media flag, 10s standby timeout, audio wakelock |
@@ -68,7 +68,7 @@ Remove the module from Magisk Manager and reboot. Original files are untouched.
 2. Verify module is active: `su -c 'cat /data/adb/modules/cubot_audio_fix/module.prop'`
 3. Check kernel PA status: `su -c 'dmesg | grep -i awinic'`
 4. Run diagnostic script: `su -c 'sh /sdcard/Download/audio-diag.sh'`
-5. Check Awinic calibration errors (`cali_re:0 out of range`) are cosmetic — PAs still work without calibration
+5. Check Awinic calibration errors (`cali_re:0 out of range`) are cosmetic - PAs still work without calibration
 
 ## Version History
 
@@ -77,4 +77,4 @@ Remove the module from Magisk Manager and reboot. Original files are untouched.
 - **v1.2**: Disabled fast output, added 44.1kHz, increased standby timeout → audio still cut out
 - **v1.3**: Buffers 160-320ms, aggressive power management, audio wakelock → audio still cut out
 - **v1.4**: Merged primary+deep_buffer into single output → **no audio at all** (HAL couldn't route)
-- **v1.5**: Removed deep_buffer entirely — single output stream eliminates PA shutdown conflict
+- **v1.5**: Removed deep_buffer entirely - single output stream eliminates PA shutdown conflict
